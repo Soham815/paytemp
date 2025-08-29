@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Pay with UPI</title>
+		<style>
+			body {
+				font-family: Arial, sans-serif;
+				text-align: center;
+				padding: 50px;
+			}
+			.upi-button {
+				display: inline-block;
+				padding: 12px 24px;
+				background-color: #4caf50;
+				color: white;
+				font-size: 18px;
+				font-weight: bold;
+				border: none;
+				border-radius: 8px;
+				text-decoration: none;
+				cursor: pointer;
+				transition: background 0.3s;
+			}
+			.upi-button:hover {
+				background-color: #45a049;
+			}
+			#qr {
+				margin-top: 20px;
+				display: none;
+			}
+		</style>
+	</head>
+	<body>
+		<h2>Pay ₹2000 via UPI</h2>
+
+		<!-- UPI Payment Button -->
+		<a
+			id="upi-link"
+			href="upi://pay?pa=9359118747@ptsbi&pn=Soham%20Wani&mc=0000&tid=TXN123456&tr=ORDER123&tn=Payment%20for%20Service&am=20&cu=INR"
+			class="upi-button"
+		>
+			Pay Now
+		</a>
+
+		<!-- QR Code (hidden by default) -->
+		<div id="qr">
+			<h3>Scan QR with any UPI app</h3>
+			<img id="qr-img" alt="UPI QR Code" />
+		</div>
+
+		<script>
+			const upiUrl =
+				"upi://pay?pa=9359118747@ptsbi&pn=Soham%20Wani&mc=0000&tid=TXN123456&tr=ORDER123&tn=Payment%20for%20Service&am=20&cu=INR";
+
+			function isMobile() {
+				return /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(
+					navigator.userAgent
+				);
+			}
+
+			if (!isMobile()) {
+				// Desktop → hide button, show QR with encoded link
+				document.getElementById("upi-link").style.display = "none";
+				const qrImg = document.getElementById("qr-img");
+				qrImg.src =
+					"https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" +
+					encodeURIComponent(upiUrl);
+				document.getElementById("qr").style.display = "block";
+			}
+		</script>
+	</body>
+</html>
